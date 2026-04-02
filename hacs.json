@@ -1,0 +1,7 @@
+{
+  "name": "Household Supplies",
+  "render_readme": true,
+  "file_name": "household_supplies",
+  "iot_class": "Local Polling",
+  "homeassistant": "2024.1.0"
+}

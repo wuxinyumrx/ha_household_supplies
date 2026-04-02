@@ -1,0 +1,12 @@
+{
+  "domain": "household_supplies",
+  "name": "Household Supplies",
+  "codeowners": ["@xinyu"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/xinyu/ha_household_supplies",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/xinyu/ha_household_supplies/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

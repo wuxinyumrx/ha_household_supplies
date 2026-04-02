@@ -1,0 +1,58 @@
+purchase:
+  name: "Purchase/Restock"
+  description: "Add a restock record."
+  fields:
+    entity_id:
+      name: "Entity"
+      description: "The supply entity to update."
+      required: true
+      selector:
+        entity:
+          integration: household_supplies
+          domain: sensor
+    quantity:
+      name: "Quantity"
+      description: "The amount added."
+      required: true
+      selector:
+        number:
+          min: 0.1
+          max: 1000
+          mode: box
+          step: 0.1
+
+modify:
+  name: "Modify Last Restock"
+  description: "Change the quantity of the most recent restock record."
+  fields:
+    entity_id:
+      name: "Entity"
+      description: "The supply entity to update."
+      required: true
+      selector:
+        entity:
+          integration: household_supplies
+          domain: sensor
+    quantity:
+      name: "Quantity"
+      description: "The new quantity."
+      required: true
+      selector:
+        number:
+          min: 0.1
+          max: 1000
+          mode: box
+          step: 0.1
+
+undo:
+  name: "Undo Last Restock"
+  description: "Delete the most recent restock record."
+  fields:
+    entity_id:
+      name: "Entity"
+      description: "The supply entity to update."
+      required: true
+      selector:
+        entity:
+          integration: household_supplies
+          domain: sensor

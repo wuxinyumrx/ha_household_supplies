@@ -1,0 +1,80 @@
+{
+  "title": "Household Supplies",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Setup Household Supplies",
+        "description": "Create a new inventory tracker.",
+        "data": {
+          "name": "Inventory Name",
+          "unit_of_measurement": "Unit of Measurement (e.g., pcs, bottles)",
+          "initial_stock": "Initial Stock Quantity",
+          "min_stock": "Minimum Stock Threshold"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Manage Inventory",
+        "description": "Select the action and quantity to update the stock.",
+        "data": {
+          "action": "Action",
+          "quantity": "Quantity"
+        }
+      }
+    },
+    "abort": {
+      "action_successful": "Action executed successfully and stock updated!"
+    }
+  },
+  "services": {
+    "purchase": {
+      "name": "Purchase/Restock",
+      "description": "Add a restock record.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The supply entity to update."
+        },
+        "quantity": {
+          "name": "Quantity",
+          "description": "The amount added."
+        }
+      }
+    },
+    "modify": {
+      "name": "Modify Last Restock",
+      "description": "Change the quantity of the most recent restock record.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The supply entity to update."
+        },
+        "quantity": {
+          "name": "Quantity",
+          "description": "The new quantity."
+        }
+      }
+    },
+    "undo": {
+      "name": "Undo Last Restock",
+      "description": "Delete the most recent restock record.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The supply entity to update."
+        }
+      }
+    }
+  }
+}

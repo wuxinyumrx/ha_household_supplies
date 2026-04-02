@@ -1,0 +1,80 @@
+{
+  "title": "日用品消耗跟踪",
+  "config": {
+    "step": {
+      "user": {
+        "title": "设置日用品库存",
+        "description": "创建一个新的日用品库存追踪实例。",
+        "data": {
+          "name": "库存名称",
+          "unit_of_measurement": "衡量单位（例如：个、瓶、包）",
+          "initial_stock": "录入时的初始库存数量",
+          "min_stock": "最低库存提醒阈值"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "连接失败",
+      "invalid_auth": "身份验证无效",
+      "unknown": "未知错误"
+    },
+    "abort": {
+      "already_configured": "设备已配置"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "管理日用品库存",
+        "description": "请选择操作类型和数量，点击提交后将立即更新库存。",
+        "data": {
+          "action": "操作类型",
+          "quantity": "数量"
+        }
+      }
+    },
+    "abort": {
+      "action_successful": "操作已成功执行并更新库存！"
+    }
+  },
+  "services": {
+    "purchase": {
+      "name": "补充库存",
+      "description": "增加一条日用品补充记录。",
+      "fields": {
+        "entity_id": {
+          "name": "实体",
+          "description": "要更新的日用品实体。"
+        },
+        "quantity": {
+          "name": "数量",
+          "description": "补充的数量。"
+        }
+      }
+    },
+    "modify": {
+      "name": "修改上次补充",
+      "description": "修改最近一次补充记录的数量。",
+      "fields": {
+        "entity_id": {
+          "name": "实体",
+          "description": "要更新的日用品实体。"
+        },
+        "quantity": {
+          "name": "数量",
+          "description": "更正后的数量。"
+        }
+      }
+    },
+    "undo": {
+      "name": "删除上次补充",
+      "description": "删除最近一次的补充记录（撤销操作）。",
+      "fields": {
+        "entity_id": {
+          "name": "实体",
+          "description": "要更新的日用品实体。"
+        }
+      }
+    }
+  }
+}
